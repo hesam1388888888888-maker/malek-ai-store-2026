@@ -92,36 +92,35 @@ footer a{color:#e4c36e}
 </section>
 
 <section id="order">
-<h2>ثبت درخواست سفارش</h2>
+<h2>ثبت سفارش در Malek.AI</h2>
+
 <form id="orderForm">
 <label>نام شما</label>
 <input id="name" required placeholder="نام خود را وارد کنید">
+
 <label>راه ارتباطی شما</label>
 <input id="contact" required placeholder="شماره تماس یا آیدی">
-<label>نوع خدمات</label>
-<select id="service">
-<option>تصویر با هوش مصنوعی</option>
-<option>پرتره و فشن</option>
-<option>عکس دونفره و خانوادگی</option>
-<option>عروسی و رسمی</option>
-<option>پوستر تبلیغاتی</option>
-<option>انیمیشن کوتاه</option>
-<option>سفارش اختصاصی</option>
+
+<label>انتخاب خدمات</label>
+<select id="service" required>
+<option value="تصویر با هوش مصنوعی|200">تصویر با هوش مصنوعی - ۲۰۰ هزار تومان</option>
+<option value="پرتره و فشن|250">پرتره و فشن - ۲۵۰ هزار تومان</option>
+<option value="عکس دونفره و خانوادگی|300">عکس دونفره و خانوادگی - ۳۰۰ هزار تومان</option>
+<option value="عروسی و رسمی|400">عروسی و رسمی - ۴۰۰ هزار تومان</option>
+<option value="پوستر تبلیغاتی|250">پوستر تبلیغاتی - ۲۵۰ هزار تومان</option>
+<option value="انیمیشن کوتاه|600">انیمیشن کوتاه - ۶۰۰ هزار تومان</option>
+<option value="سفارش اختصاصی|توافقی">سفارش اختصاصی - توافقی</option>
 </select>
+
 <label>توضیحات سفارش</label>
 <textarea id="details" rows="4" placeholder="توضیحات و سلیقه خود را بنویسید"></textarea>
-<button class="btn" type="submit">آماده‌سازی متن سفارش</button>
-<p id="result"></p>
-<a class="btn dark" href="https://rubika.ir/poplmkkj">رفتن به پشتیبانی روبیکا</a>
-</form>
-</section>
 
-<footer>
-<div class="logo">MALEK.AI</div>
-<p>ساخت تصاویر خاص با قدرت هوش مصنوعی</p>
-<a href="https://rubika.ir/poplmkkj">پشتیبانی روبیکا</a>
-<p>© Malek.AI</p>
-</footer>
+<button class="btn" type="submit">آماده‌سازی سفارش</button>
+<p id="result"></p>
+</form>
+
+<a class="btn dark" href="https://rubika.ir/poplmkkj">ارتباط با پشتیبانی روبیکا</a>
+
 
 <script>
 document.getElementById("orderForm").addEventListener("submit",async function(e){
