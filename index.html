@@ -139,5 +139,38 @@ document.getElementById("result").textContent="متن سفارش آماده شد
 }
 });
 </script>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+  const serviceValue = document.getElementById("service").value;
+  const details = document.getElementById("details").value.trim();
+
+  const parts = serviceValue.split("|");
+  const service = parts[0];
+  const price = parts[1];
+
+  const message =
+`سلام، درخواست سفارش جدید از سایت Malek.AI
+
+نام: ${name}
+راه ارتباطی: ${contact}
+خدمات: ${service}
+قیمت: ${price === "توافقی" ? "توافقی" : price + " هزار تومان"}
+توضیحات: ${details || "ندارد"}`;
+
+  const result = document.getElementById("result");
+
+  try {
+    await navigator.clipboard.writeText(message);
+    result.textContent = "متن سفارش کپی شد. وارد پشتیبانی روبیکا شوید و آن را ارسال کنید.";
+  } catch (error) {
+    result.textContent = "کپی خودکار انجام نشد. متن سفارش را از اینجا کپی کنید: " + message;
+  }
+});
+</script>
 </body>
 </html>
