@@ -131,85 +131,72 @@ footer a{color:#e4c36e}
 
 
 
-<script>
-document.getElementById("orderForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const name = document.getElementById("name").value;
-  const contact = document.getElementById("contact").value;
-  const serviceValue = document.getElementById("service").value;
-  const details = document.getElementById("details").value;
-  const quantity = Number(document.getElementById("quantity").value);
-
-  const parts = serviceValue.split("|");
-  const service = parts[0];
-  const price = parts[1];
-
-  const total = price === "توافقی"
-    ? "توافقی"
-    : (Number(price) * quantity).toLocaleString("fa-IR") + " هزار تومان";
-
-  const message =
-`درخواست سفارش Malek.AI
-نام: ${name}
-راه ارتباطی: ${contact}
-خدمت: ${service}
-تعداد تصاویر: ${quantity}
-مبلغ نهایی: ${total}
-توضیحات: ${details || "ندارد"}`;
-
-  const result = document.getElementById("result");
-
-  try {
-    await navigator.clipboard.writeText(message);
-    result.textContent = "متن سفارش همراه مبلغ نهایی کپی شد؛ آن را برای پشتیبانی روبیکا ارسال کنید.";
-  } catch (error) {
-    result.textContent = "کپی خودکار انجام نشد. متن سفارش: " + message;
-  }
-});
-</script>
-
 
 <script>
-document.getElementById("orderForm").addEventListener("submit", function(e) {
+const form = document.getElementById("orderForm");
+const serviceSelect = document.getElementById("service");
+const quantityInput = document.getElementById("quantity");
+const totalPrice = document.getElementById("totalPrice");
+const result = document.getElementById("result");
+
+function updatePrice() {
+  const price = serviceSelect.value.split("|")[1];
+  const quantity = Math.max(1, Number(quantityInput.value) || 1);
+
+  totalPrice.textContent = price === "توافقی"
+    ? "مبلغ کل: توافقی"
+    : "مبلغ کل: " +
+      (Number(price) * quantity).toLocaleString("fa-IR") +
+      " هزار تومان";
+}
+
+serviceSelect.addEventListener("change", updatePrice);
+quantityInput.addEventListener("input", updatePrice);
+updatePrice();
+
+form.addEventListener("submit", function(e) {
   e.preventDefault();
 
   const name = document.getElementById("name").value.trim();
   const contact = document.getElementById("contact").value.trim();
-  const serviceValue = document.getElementById("service").value;
   const details = document.getElementById("details").value.trim();
-  const quantity = Number(document.getElementById("quantity").value);
-
-  const parts = serviceValue.split("|");
-  const service = parts[0];
-  const price = parts[1];
+  const quantity = Number(quantityInput.value);
 
   if (!Number.isInteger(quantity) || quantity < 1) {
-    alert("تعداد سفارش باید حداقل ۱ باشد.");
+    alert("تعداد تصاویر باید حداقل یک باشد.");
     return;
   }
 
+  const parts = serviceSelect.value.split("|");
+  const service = parts[0];
+  const price = parts[1];
+
   const total = price === "توافقی"
     ? "توافقی"
-    : (Number(price) * quantity).toLocaleString("fa-IR") + " هزار تومان";
+    : (Number(price) * quantity).toLocaleString("fa-IR") +
+      " هزار تومان";
 
   const unitPrice = price === "توافقی"
     ? "توافقی"
-    : Number(price).toLocaleString("fa-IR") + " هزار تومان";
+    : Number(price).toLocaleString("fa-IR") +
+      " هزار تومان";
 
   const invoiceNumber = "MA-" + Date.now();
   const invoiceDate = new Date().toLocaleDateString("fa-IR");
 
-  const safe = value => String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
-  })[char]);
+  const safe = value => String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
 
   const invoiceWindow = window.open("", "_blank");
 
   if (!invoiceWindow) {
-    document.getElementById("result").textContent =
-      "لطفاً اجازه باز شدن پنجره جدید را در مرورگر فعال کنید.";
+    result.textContent =
+      "اجازه باز شدن پنجره جدید را در مرورگر فعال کنید.";
     return;
   }
 
@@ -225,7 +212,7 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
           font-family: Tahoma, sans-serif;
           background: #111;
           color: #eee;
-          padding: 25px;
+          padding: 20px;
         }
         .invoice {
           max-width: 650px;
@@ -253,7 +240,6 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
           margin-top: 20px;
           border-radius: 8px;
           cursor: pointer;
-          font-weight: bold;
         }
         @media print {
           body { background: white; color: black; }
@@ -271,24 +257,27 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
         <div class="line">تاریخ: ${safe(invoiceDate)}</div>
         <div class="line">نام مشتری: ${safe(name)}</div>
         <div class="line">راه ارتباطی: ${safe(contact)}</div>
-        <div class="line">نوع خدمات: ${safe(service)}</div>
+        <div class="line">خدمات: ${safe(service)}</div>
         <div class="line">تعداد تصاویر: ${safe(quantity)}</div>
         <div class="line">قیمت واحد: ${safe(unitPrice)}</div>
         <div class="line">توضیحات: ${safe(details || "ندارد")}</div>
         <p class="total">مبلغ نهایی: ${safe(total)}</p>
         <p>با تشکر از انتخاب Malek.AI</p>
-        <button onclick="window.print()">چاپ / ذخیره PDF</button>
+        <button onclick="window.print()">
+          چاپ / ذخیره PDF
+        </button>
       </div>
     </body>
     </html>
   `);
 
   invoiceWindow.document.close();
-
-  document.getElementById("result").textContent =
-    "پیش‌فاکتور سفارش شما آماده شد.";
+  result.textContent = "پیش‌فاکتور شما آماده شد.";
 });
 </script>
+</body>
+</html>
+
 
 
   const name = document.getElementById("name").value.trim();
