@@ -410,7 +410,12 @@ const safe = value => String(value).replace(/[&<>"']/g, c => ({
 <div class="line">تخفیف جشنواره ۴۰٪: ${safe(discountText)}</div>
         <div class="line">توضیحات: ${safe(details || "ندارد")}</div>
         <p class="total">مبلغ نهایی: ${safe(total)}</p>
-        <p>با تشکر از انتخاب Malek.AI</p>
+        <div style="background:#fff8e6;border:1px solid #c9a44c;padding:15px;border-radius:10px;margin-top:20px;text-align:center;color:#222;line-height:2;">
+<strong>📩 توجه مشتری گرامی</strong>
+<p>برای تأیید سفارش و بررسی یا تغییر قیمت، لطفاً تصویر پیش‌فاکتور را برای پشتیبانی Malek.AI ارسال کنید.</p>
+<p>قیمت نهایی پس از بررسی و تأیید پشتیبانی اعلام خواهد شد.</p>
+</div>
+<p>با تشکر از انتخاب Malek.AI</p>
         <button onclick="window.print()">
           چاپ / ذخیره PDF
         </button>
