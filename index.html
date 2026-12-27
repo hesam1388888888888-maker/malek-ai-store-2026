@@ -175,5 +175,26 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
   }
 });
 </script>
+<script>
+const serviceSelect = document.getElementById("service");
+const quantityInput = document.getElementById("quantity");
+const totalPrice = document.getElementById("totalPrice");
+
+function updatePrice() {
+  const price = serviceSelect.value.split("|")[1];
+  const quantity = Number(quantityInput.value);
+
+  if (price === "توافقی") {
+    totalPrice.textContent = "مبلغ کل: توافقی";
+  } else {
+    totalPrice.textContent =
+      "مبلغ کل: " + (Number(price) * quantity).toLocaleString("fa-IR") + " هزار تومان";
+  }
+}
+
+serviceSelect.addEventListener("change", updatePrice);
+quantityInput.addEventListener("input", updatePrice);
+updatePrice();
+</script>
 </body>
 </html>
