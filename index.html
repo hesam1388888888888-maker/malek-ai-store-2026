@@ -56,6 +56,36 @@ footer a{color:#e4c36e}
    rel="noopener noreferrer">
    ارتباط با پشتیبانی روبیکا
 </a>
+
+<section id="festival" style="background:linear-gradient(135deg,#111,#292015);border:2px solid #c9a44c;border-radius:18px;padding:30px 20px;text-align:center;margin:30px 0;color:#fff;">
+
+  <div style="font-size:35px;">🎄🎁✨</div>
+
+  <h2 style="color:#e5c46b;">
+    جشنواره ویژه کریسمس و سال نو میلادی
+  </h2>
+
+  <p style="font-size:22px;font-weight:bold;">
+    جشنواره ۴۰٪ تخفیف ویژه
+  </p>
+
+  <p>
+    به مناسبت فرارسیدن سال نو میلادی، خدمات Malek.AI را با ۴۰ درصد تخفیف تجربه کنید!
+  </p>
+
+  <p style="color:#e5c46b;">
+    فرصت ویژه برای سفارش تصاویر، پرتره، عکس خانوادگی، پوستر و انیمیشن
+  </p>
+
+  <a href="#order" class="btn" style="display:inline-block;margin-top:12px;">
+    ثبت سفارش با تخفیف
+  </a>
+
+  <p style="font-size:13px;margin-top:15px;">
+    Malek.AI | هنر در کنار هوش مصنوعی
+  </p>
+
+</section>
 <section id="services">
 <h2>خدمات Malek.AI</h2>
 <div class="grid">
@@ -139,11 +169,22 @@ function updatePrice() {
   const price = serviceSelect.value.split("|")[1];
   const quantity = Math.max(1, Number(quantityInput.value) || 1);
 
-  totalPrice.textContent = price === "توافقی"
-    ? "مبلغ کل: توافقی"
-    : "مبلغ کل: " +
-      (Number(price) * quantity).toLocaleString("fa-IR") +
+  if (price === "توافقی") {
+    totalPrice.textContent = "مبلغ کل: توافقی";
+  } else {
+    const original = Number(price) * quantity;
+    const discount = original * 0.4;
+    const finalPrice = original - discount;
+
+    totalPrice.innerHTML =
+      "قیمت اولیه: <del>" +
+      original.toLocaleString("fa-IR") +
+      " هزار تومان</del><br>" +
+      "تخفیف جشنواره: ۴۰٪<br>" +
+      "مبلغ نهایی: " +
+      finalPrice.toLocaleString("fa-IR") +
       " هزار تومان";
+  }
 }
 
 serviceSelect.addEventListener("change", updatePrice);
@@ -167,27 +208,45 @@ form.addEventListener("submit", function(e) {
   const service = parts[0];
   const price = parts[1];
 
-  const total = price === "توافقی"
-    ? "توافقی"
-    : (Number(price) * quantity).toLocaleString("fa-IR") +
-      " هزار تومان";
+ 
+const originalTotal = price === "توافقی"
+  ? null
+  : Number(price) * quantity;
 
-  const unitPrice = price === "توافقی"
-    ? "توافقی"
-    : Number(price).toLocaleString("fa-IR") +
-      " هزار تومان";
+const discount = originalTotal === null
+  ? null
+  : originalTotal * 0.4;
 
-  const invoiceNumber = "MA-" + Date.now();
-  const invoiceDate = new Date().toLocaleDateString("fa-IR");
+const finalTotal = originalTotal === null
+  ? null
+  : originalTotal - discount;
 
-  const safe = value => String(value).replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
+const total = price === "توافقی"
+  ? "توافقی"
+  : finalTotal.toLocaleString("fa-IR") + " هزار تومان";
 
+const unitPrice = price === "توافقی"
+  ? "توافقی"
+  : Number(price).toLocaleString("fa-IR") + " هزار تومان";
+
+const originalText = originalTotal === null
+  ? "توافقی"
+  : originalTotal.toLocaleString("fa-IR") + " هزار تومان";
+
+const discountText = discount === null
+  ? "توافقی"
+  : discount.toLocaleString("fa-IR") + " هزار تومان";
+
+const invoiceNumber = "MA-" + Date.now();
+const invoiceDate = new Date().toLocaleDateString("fa-IR");
+
+const safe = value => String(value).replace(/[&<>"']/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+})[c]);
   const invoiceWindow = window.open("", "_blank");
 
   if (!invoiceWindow) {
@@ -255,7 +314,9 @@ form.addEventListener("submit", function(e) {
         <div class="line">راه ارتباطی: ${safe(contact)}</div>
         <div class="line">خدمات: ${safe(service)}</div>
         <div class="line">تعداد تصاویر: ${safe(quantity)}</div>
-        <div class="line">قیمت واحد: ${safe(unitPrice)}</div>
+       <div class="line">قیمت واحد: ${safe(unitPrice)}</div>
+<div class="line">قیمت کل قبل از تخفیف: ${safe(originalText)}</div>
+<div class="line">تخفیف جشنواره ۴۰٪: ${safe(discountText)}</div>
         <div class="line">توضیحات: ${safe(details || "ندارد")}</div>
         <p class="total">مبلغ نهایی: ${safe(total)}</p>
         <p>با تشکر از انتخاب Malek.AI</p>
