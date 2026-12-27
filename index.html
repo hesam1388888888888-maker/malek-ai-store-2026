@@ -6,144 +6,341 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Malek.AI | فروشگاه هوش مصنوعی ملک</title>
 <meta name="description" content="تولید تصاویر خاص، پرتره، عکس‌های فشن، پوستر و انیمیشن با هوش مصنوعی">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:#f8f2e7;font-family:Tahoma,Arial,sans-serif;line-height:2}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #55451e}
-.logo{font-size:25px;font-weight:bold;color:#d9b45b}
-nav a{color:#eee;text-decoration:none;margin:0 10px;font-size:13px}
-.hero{text-align:center;padding:85px 20px;background:linear-gradient(140deg,#171717,#29200e)}
-.hero h1{font-size:38px;color:#e5c16c}
-.hero p{color:#ddd}
-.btn{display:inline-block;background:#d6b45e;color:#17120a;padding:11px 24px;border-radius:8px;text-decoration:none;font-weight:bold;margin:8px}
-.btn.dark{background:transparent;color:#e5c16c;border:1px solid #c5a34d}
-section{padding:55px 7%}
-h2{text-align:center;color:#e2bf68;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.item{background:#1d1d1d;border:1px solid #493c20;border-radius:13px;padding:22px;text-align:center}
-.item h3{color:#e4c36e}
-.price{color:#e4c36e;font-weight:bold}
-.gallery-note{text-align:center;color:#aaa;font-size:13px}
-.sample{background:#1d1d1d;border:1px solid #493c20;border-radius:12px;overflow:hidden}
-.sample img{width:100%;height:230px;object-fit:cover;display:block}
-.sample p{text-align:center;color:#e4c36e}
-form{max-width:650px;margin:auto;background:#1d1d1d;padding:25px;border:1px solid #493c20;border-radius:12px}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;background:#111;color:white;border:1px solid #66542a;border-radius:7px;font:inherit}
-button{border:0;cursor:pointer;font:inherit}
-footer{text-align:center;padding:30px;background:#080808;color:#aaa}
-footer a{color:#e4c36e}
+* {
+  box-sizing: border-box;
+}
 
+html {
+  scroll-behavior: smooth;
+}
 
-/* گالری افقی و منظم Malek.AI */
+body {
+  margin: 0;
+  background: #101010;
+  color: #f8f2e7;
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 2;
+}
 
+header {
+  background: #090909;
+  border-bottom: 1px solid #c9a44c;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-/* گالری افقی Malek.AI */
+.logo {
+  color: #e5c46b;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: #eee;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #e5c46b;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+  background: linear-gradient(140deg, #171717, #29200e);
+}
+
+.hero h1 {
+  color: #e5c16c;
+  font-size: 38px;
+}
+
+.hero p {
+  color: #ddd;
+}
+
+.btn {
+  display: inline-block;
+  background: #d6b45e;
+  color: #17120a;
+  padding: 11px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 8px;
+  border: 0;
+  cursor: pointer;
+}
+
+.btn.dark {
+  background: transparent;
+  color: #e5c46b;
+  border: 1px solid #c9a44c;
+}
+
+section {
+  padding: 55px 7%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  color: #e2bf68;
+  margin-bottom: 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.item {
+  background: #1d1d1d;
+  border: 1px solid #493c20;
+  border-radius: 13px;
+  padding: 22px;
+  text-align: center;
+}
+
+.item h3 {
+  color: #e4c36e;
+}
+
+.price {
+  color: #e4c36e;
+  font-weight: bold;
+}
+
+.price del {
+  color: #999;
+  font-weight: normal;
+}
+
+.festival {
+  background: linear-gradient(135deg, #111, #292015);
+  border: 2px solid #c9a44c;
+  border-radius: 18px;
+  padding: 30px 20px;
+  text-align: center;
+  margin: 30px auto;
+}
+
+.festival h2,
+.festival strong {
+  color: #e5c46b;
+}
+
+.gallery-note {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+}
 
 #gallery .grid {
-  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
-#gallery .sample {
-  width: 100%;
-  margin: 0;
-  padding: 10px;
-  box-sizing: border-box;
-  background: #171717;
+.sample {
+  background: #1d1d1d;
   border: 1px solid #c9a44c;
   border-radius: 14px;
   overflow: hidden;
+  padding: 10px;
   text-align: center;
 }
 
-#gallery .sample img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  height: auto;
-  object-fit: contain;
+.sample img {
   display: block;
-  border-radius: 10px;
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
   background: #222;
+  border-radius: 10px;
 }
 
-#gallery .sample p {
+.sample p {
   color: #e5c46b;
-  margin: 12px 0 4px;
   font-weight: bold;
 }
 
-@media (max-width: 700px) {
-  #gallery .grid {
+form {
+  max-width: 650px;
+  margin: auto;
+  background: #1d1d1d;
+  padding: 25px;
+  border: 1px solid #493c20;
+  border-radius: 12px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  background: #111;
+  color: white;
+  border: 1px solid #66542a;
+  border-radius: 7px;
+  font: inherit;
+}
+
+label {
+  color: #e5c46b;
+}
+
+#totalPrice {
+  color: #e5c46b;
+  font-weight: bold;
+  text-align: center;
+  background: #111;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+#result {
+  color: #e5c46b;
+  text-align: center;
+}
+
+.channel-invite {
+  background: linear-gradient(135deg, #111, #292015);
+  border: 2px solid #c9a44c;
+  border-radius: 18px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #080808;
+  color: #aaa;
+  border-top: 1px solid #493c20;
+}
+
+footer a {
+  color: #e4c36e;
+}
+
+@media (max-width: 800px) {
+  .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+  }
+
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
   }
 }
 
+@media (max-width: 480px) {
+  section {
+    padding: 35px 15px;
+  }
+
+  .hero {
+    padding: 45px 15px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .grid,
+  #gallery .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .item {
+    padding: 12px 8px;
+  }
+
+  .sample {
+    padding: 6px;
+  }
+
+  .sample img {
+    height: 170px;
+  }
+
+  nav {
+    gap: 9px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
+  <div class="logo">Malek.AI</div>
 
-
-<a class="btn dark"
-   href="https://rubika.ir/poplmkkj"
-   target="_blank"
-   rel="noopener noreferrer">
-   ارتباط با پشتیبانی روبیکا
-</a>
-
-
-<p style="margin-top:12px;color:#d4af37;font-weight:bold;">
-  آیدی پشتیبانی: <span dir="ltr">@poplmkkj</span>
-</p>
-
-<a class="btn"
-   href="https://rubika.ir/joinc/FGHECJBG0QSIKOCIJERPPANUIECNOCCH"
-   target="_blank"
-   rel="noopener noreferrer">
-   عضویت در کانال Malek.AI
-</a>
-
-<p style="margin-top:12px;color:#d4af37;font-weight:bold;">
-  کانال رسمی Malek.AI
-</p>
-  
+  <nav>
+    <a href="#services">خدمات</a>
+    <a href="#gallery">نمونه‌کارها</a>
+    <a href="#reviews">نظرات</a>
+    <a href="#order">ثبت سفارش</a>
+  </nav>
 </header>
-<section id="festival" style="background:linear-gradient(135deg,#111,#292015);border:2px solid #c9a44c;border-radius:18px;padding:30px 20px;text-align:center;margin:30px 0;color:#fff;">
 
-  <div style="font-size:35px;">🎄🎁✨</div>
+<section class="hero">
+  <h1>به دنیای خلاقیت Malek.AI خوش آمدید</h1>
+  <p>جایی که هنر و هوش مصنوعی به هم می‌رسند.</p>
+  <p>ساخت تصاویر خاص، پرتره، فشن، پوستر و انیمیشن با سلیقه شما</p>
 
-  <h2 style="color:#e5c46b;">
-    جشنواره ویژه کریسمس و سال نو میلادی
-  </h2>
-
-  <p style="font-size:22px;font-weight:bold;">
-    جشنواره ۴۰٪ تخفیف ویژه
-  </p>
-
-  <p>
-    به مناسبت فرارسیدن سال نو میلادی، خدمات Malek.AI را با ۴۰ درصد تخفیف تجربه کنید!
-  </p>
-
-  <p style="color:#e5c46b;">
-    فرصت ویژه برای سفارش تصاویر، پرتره، عکس خانوادگی، پوستر و انیمیشن
-  </p>
-
-  <a href="#order" class="btn" style="display:inline-block;margin-top:12px;">
-    ثبت سفارش با تخفیف
+  <a class="btn" href="#order">ثبت سفارش</a>
+  <a class="btn dark" href="https://rubika.ir/poplmkkj" target="_blank" rel="noopener noreferrer">
+    ارتباط با پشتیبانی روبیکا
   </a>
 
-  <p style="font-size:13px;margin-top:15px;">
-    Malek.AI | هنر در کنار هوش مصنوعی
+  <p style="color:#d4af37;font-weight:bold;">
+    آیدی پشتیبانی: <span dir="ltr">@poplmkkj</span>
   </p>
 
+  <a class="btn" href="https://rubika.ir/joinc/FGHECJBG0QSIKOCIJERPPANUIECNOCCH" target="_blank" rel="noopener noreferrer">
+    عضویت در کانال Malek.AI
+  </a>
+</section>
+
+<section class="festival" id="festival">
+  <div style="font-size:35px;">🎁✨🎄</div>
+  <h2>جشنواره ویژه کریسمس و سال نو میلادی</h2>
+  <p style="font-size:24px;font-weight:bold;">۴۰٪ تخفیف ویژه</p>
+  <p>به مناسبت فرارسیدن سال نو میلادی، خدمات قیمت‌دار Malek.AI را با ۴۰ درصد تخفیف تجربه کنید!</p>
+  <p style="color:#e5c46b;">فرصتی ویژه برای سفارش تصاویر، پرتره، عکس خانوادگی، پوستر و انیمیشن</p>
+  <a class="btn" href="#order">ثبت سفارش با تخفیف</a>
+  <p>Malek.AI | هنر در کنار هوش مصنوعی</p>
 </section>
 
 <section id="reviews">
   <h2>نظرات و رضایت مشتریان</h2>
-  <p>تجربه مشتریان ما، انگیزه‌ای برای بهتر شدن ماست ❤️</p>
+  <p style="text-align:center;">تجربه مشتریان ما، انگیزه‌ای برای بهتر شدن ماست ❤️</p>
 
   <div class="grid">
     <div class="item">
@@ -162,208 +359,207 @@ footer a{color:#e4c36e}
 </section>
 
 <section id="services">
+  <h2>خدمات Malek.AI</h2>
+  <p style="text-align:center;color:#d4af37;font-weight:bold;">
+    🎁 جشنواره ویژه؛ ۴۰٪ تخفیف روی خدمات قیمت‌دار
+  </p>
 
-<h2>خدمات Malek.AI</h2>
-<p style="text-align:center;color:#d4af37;font-weight:bold;">
-🎁 جشنواره ویژه؛ ۴۰٪ تخفیف روی خدمات قیمت‌دار
-</p>
+  <div class="grid">
 
-<div class="grid">
+    <div class="item">
+      <h3>تصویر با هوش مصنوعی</h3>
+      <p>ساخت تصاویر خاص با سلیقه شما</p>
+      <div class="price"><del>۲۰۰ هزار تومان</del></div>
+      <div class="price">۱۲۰ هزار تومان</div>
+    </div>
 
-<div class="item">
-<h3>تصویر با هوش مصنوعی</h3>
-<p>ساخت تصاویر خاص با سلیقه شما</p>
-<div class="price"><del>۲۰۰ هزار تومان</del></div>
-<div class="price" style="color:#d4af37;">۱۲۰ هزار تومان</div>
-</div>
+    <div class="item">
+      <h3>پرتره و فشن</h3>
+      <p>پرتره و استایل‌های جذاب</p>
+      <div class="price"><del>۲۵۰ هزار تومان</del></div>
+      <div class="price">۱۵۰ هزار تومان</div>
+    </div>
 
-<div class="item">
-<h3>پرتره و فشن</h3>
-<p>پرتره و استایل‌های جذاب</p>
-<div class="price"><del>۲۵۰ هزار تومان</del></div>
-<div class="price" style="color:#d4af37;">۱۵۰ هزار تومان</div>
-</div>
+    <div class="item">
+      <h3>عکس دونفره و خانوادگی</h3>
+      <p>ثبت لحظه‌های خاطره‌انگیز</p>
+      <div class="price"><del>۳۰۰ هزار تومان</del></div>
+      <div class="price">۱۸۰ هزار تومان</div>
+    </div>
 
-<div class="item">
-<h3>عکس دونفره و خانوادگی</h3>
-<p>ثبت لحظه‌های خاطره‌انگیز</p>
-<div class="price"><del>۳۰۰ هزار تومان</del></div>
-<div class="price" style="color:#d4af37;">۱۸۰ هزار تومان</div>
-</div>
+    <div class="item">
+      <h3>عروسی و رسمی</h3>
+      <p>تصاویر ویژه و ماندگار</p>
+      <div class="price"><del>۴۰۰ هزار تومان</del></div>
+      <div class="price">۲۴۰ هزار تومان</div>
+    </div>
 
-<div class="item">
-<h3>عروسی و رسمی</h3>
-<p>تصاویر ویژه و ماندگار</p>
-<div class="price"><del>۴۰۰ هزار تومان</del></div>
-<div class="price" style="color:#d4af37;">۲۴۰ هزار تومان</div>
-</div>
+    <div class="item">
+      <h3>پوستر تبلیغاتی</h3>
+      <p>طراحی پوستر اختصاصی</p>
+      <div class="price"><del>۲۵۰ هزار تومان</del></div>
+      <div class="price">۱۵۰ هزار تومان</div>
+    </div>
 
-<div class="item">
-<h3>پوستر تبلیغاتی</h3>
-<p>طراحی پوستر اختصاصی</p>
-<div class="price"><del>۲۵۰ هزار تومان</del></div>
-<div class="price" style="color:#d4af37;">۱۵۰ هزار تومان</div>
-</div>
+    <div class="item">
+      <h3>انیمیشن کوتاه</h3>
+      <p>ساخت کلیپ‌های کوتاه</p>
+      <div class="price"><del>۶۰۰ هزار تومان</del></div>
+      <div class="price">۳۶۰ هزار تومان</div>
+    </div>
 
-<div class="item">
-<h3>انیمیشن کوتاه</h3>
-<p>ساخت کلیپ‌های کوتاه</p>
-<div class="price"><del>۶۰۰ هزار تومان</del></div>
-<div class="price" style="color:#d4af37;">۳۶۰ هزار تومان</div>
-</div>
+    <div class="item">
+      <h3>طراحی لوگو</h3>
+      <p>طراحی هویت بصری و لوگوی اختصاصی</p>
+      <div class="price">توافقی</div>
+    </div>
 
-<div class="item">
-<h3>طراحی لوگو</h3>
-<p>طراحی هویت بصری و لوگوی اختصاصی</p>
-<div class="price">توافقی</div>
-</div>
+    <div class="item">
+      <h3>عکس کودک و نوزاد</h3>
+      <p>ساخت تصاویر خاطره‌انگیز کودکانه</p>
+      <div class="price">توافقی</div>
+    </div>
 
-<div class="item">
-<h3>عکس کودک و نوزاد</h3>
-<p>ساخت تصاویر خاطره‌انگیز کودکانه</p>
-<div class="price">توافقی</div>
-</div>
+    <div class="item">
+      <h3>عکس عروسی و فرمالیته</h3>
+      <p>خلق تصاویر عاشقانه و مجلسی</p>
+      <div class="price">توافقی</div>
+    </div>
 
-<div class="item">
-<h3>عکس عروسی و فرمالیته</h3>
-<p>خلق تصاویر عاشقانه و مجلسی</p>
-<div class="price">توافقی</div>
-</div>
+    <div class="item">
+      <h3>طراحی پست و استوری</h3>
+      <p>محتوای تبلیغاتی برای شبکه‌های اجتماعی</p>
+      <div class="price">توافقی</div>
+    </div>
 
-<div class="item">
-<h3>طراحی پست و استوری</h3>
-<p>محتوای تبلیغاتی برای شبکه‌های اجتماعی</p>
-<div class="price">توافقی</div>
-</div>
+    <div class="item">
+      <h3>بنر و کاور تبلیغاتی</h3>
+      <p>طراحی بنر و کاور حرفه‌ای</p>
+      <div class="price">توافقی</div>
+    </div>
 
-<div class="item">
-<h3>بنر و کاور تبلیغاتی</h3>
-<p>طراحی بنر و کاور حرفه‌ای</p>
-<div class="price">توافقی</div>
-</div>
+    <div class="item">
+      <h3>عکس پروفایل اختصاصی</h3>
+      <p>ساخت تصاویر خاص برای پروفایل</p>
+      <div class="price">توافقی</div>
+    </div>
 
-<div class="item">
-<h3>عکس پروفایل اختصاصی</h3>
-<p>ساخت تصاویر خاص برای پروفایل</p>
-<div class="price">توافقی</div>
-</div>
+    <div class="item">
+      <h3>عکس مناسبتی</h3>
+      <p>تصاویر ویژه جشن‌ها و مناسبت‌ها</p>
+      <div class="price">توافقی</div>
+    </div>
 
-<div class="item">
-<h3>عکس مناسبتی</h3>
-<p>تصاویر ویژه جشن‌ها و مناسبت‌ها</p>
-<div class="price">توافقی</div>
-</div>
+    <div class="item">
+      <h3>ویرایش و بازسازی عکس</h3>
+      <p>بهبود و تغییر خلاقانه تصاویر</p>
+      <div class="price">توافقی</div>
+    </div>
 
-<div class="item">
-<h3>ویرایش و بازسازی عکس</h3>
-<p>بهبود و تغییر خلاقانه تصاویر</p>
-<div class="price">توافقی</div>
-</div>
-
-</div>
+  </div>
 </section>
 
 <section id="gallery">
-<h2>نمونه‌کارهای ما</h2>
-<p class="gallery-note">نمونه‌کارهای منتخب Malek.AI</p>
-<div class="grid">
+  <h2>نمونه‌کارهای ما</h2>
+  <p class="gallery-note">نمونه‌کارهای منتخب Malek.AI</p>
 
-<div class="sample">
-<img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-26%20193003.png" alt="پرتره زمستانی">
-<p>پرتره زمستانی</p>
-</div>
-<div class="sample">
-<img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-26%20204228.png" alt="فشن و استایل">
-<p>فشن و استایل</p>
-</div>
+  <div class="grid">
 
-<div class="sample">
-<img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-26%20204315.png" alt="پرتره نزدیک">
-<p>پرتره نزدیک</p>
-</div>
+    <div class="sample">
+      <img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-26%20193003.png" alt="پرتره زمستانی">
+      <p>پرتره زمستانی</p>
+    </div>
 
-<div class="sample">
-<img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-15%20150607.png" alt="جزئیات زیبایی">
-<p>جزئیات زیبایی</p>
-</div>
-</div>
+    <div class="sample">
+      <img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-26%20204228.png" alt="فشن و استایل">
+      <p>فشن و استایل</p>
+    </div>
+
+    <div class="sample">
+      <img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-26%20204315.png" alt="پرتره نزدیک">
+      <p>پرتره نزدیک</p>
+    </div>
+
+    <div class="sample">
+      <img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-15%20150607.png" alt="جزئیات زیبایی">
+      <p>جزئیات زیبایی</p>
+    </div>
+
+  </div>
 </section>
 
-<section id="channel-invite" style="background:linear-gradient(135deg,#111,#292015);border:2px solid #c9a44c;border-radius:18px;padding:30px 20px;text-align:center;margin:30px 0;color:#fff;">
-
-  <div style="font-size:32px;">✨🤖✨</div>
-
-  <h2 style="color:#e5c46b;">
-    دنیای جدید Malek.AI
-  </h2>
-
-  <h3>
-    محصولات و نمونه‌کارهای جدید در انتظار شماست!
-  </h3>
-
-  <p>
-    برای مشاهده جزئیات خدمات، جدیدترین محصولات،
-    ایده‌ها و نمونه‌کارهای بیشتر، به کانال رسمی ما بپیوندید.
-  </p>
-
-  <a class="btn"
-     href="https://rubika.ir/joinc/FGHECJBG0QSIKOCIJERPPANUIECNOCCH"
-     target="_blank"
-     rel="noopener noreferrer">
-     عضویت در کانال Malek.AI
-  </a>
-
-  <p style="color:#e5c46b;margin-top:15px;">
-    Malek.AI | خلاقیت بدون مرز
-  </p>
-
+<section id="channel-invite">
+  <div class="channel-invite">
+    <div style="font-size:32px;">✨🤖✨</div>
+    <h2>دنیای جدید Malek.AI</h2>
+    <h3>محصولات و نمونه‌کارهای جدید در انتظار شماست!</h3>
+    <p>برای مشاهده جزئیات خدمات، جدیدترین محصولات، ایده‌ها و نمونه‌کارهای بیشتر، به کانال رسمی ما بپیوندید.</p>
+    <a class="btn" href="https://rubika.ir/joinc/FGHECJBG0QSIKOCIJERPPANUIECNOCCH" target="_blank" rel="noopener noreferrer">
+      عضویت در کانال Malek.AI
+    </a>
+    <p style="color:#e5c46b;">Malek.AI | خلاقیت بدون مرز</p>
+  </div>
 </section>
 
-<section id="order"> 
-<h2>ثبت سفارش در Malek.AI</h2>
+<section id="order">
+  <h2>ثبت سفارش در Malek.AI</h2>
 
-<form id="orderForm">
-<label>نام شما</label>
-<input id="name" required placeholder="نام خود را وارد کنید">
+  <form id="orderForm">
 
-<label>راه ارتباطی شما</label>
-<input id="contact" required placeholder="شماره تماس یا آیدی">
+    <label for="name">نام شما</label>
+    <input id="name" required placeholder="نام خود را وارد کنید">
 
-<label>انتخاب خدمات</label>
-<select id="service" required>
+    <label for="contact">راه ارتباطی شما</label>
+    <input id="contact" required placeholder="شماره تماس یا آیدی">
 
-<option value="تصویر با هوش مصنوعی|200">تصویر با هوش مصنوعی - ۲۰۰ هزار تومان</option>
-<option value="پرتره و فشن|250">پرتره و فشن - ۲۵۰ هزار تومان</option>
-<option value="عکس دونفره و خانوادگی|300">عکس دونفره و خانوادگی - ۳۰۰ هزار تومان</option>
-<option value="عروسی و رسمی|400">عروسی و رسمی - ۴۰۰ هزار تومان</option>
-<option value="پوستر تبلیغاتی|250">پوستر تبلیغاتی - ۲۵۰ هزار تومان</option>
-<option value="انیمیشن کوتاه|600">انیمیشن کوتاه - ۶۰۰ هزار تومان</option>
+    <label for="service">انتخاب خدمات</label>
+    <select id="service" required>
 
-<option value="طراحی لوگو|توافقی">طراحی لوگو - توافقی</option>
-<option value="عکس کودک و نوزاد|توافقی">عکس کودک و نوزاد - توافقی</option>
-<option value="عکس عروسی و فرمالیته|توافقی">عکس عروسی و فرمالیته - توافقی</option>
-<option value="طراحی پست و استوری|توافقی">طراحی پست و استوری - توافقی</option>
-<option value="بنر و کاور تبلیغاتی|توافقی">بنر و کاور تبلیغاتی - توافقی</option>
-<option value="عکس پروفایل اختصاصی|توافقی">عکس پروفایل اختصاصی - توافقی</option>
-<option value="عکس مناسبتی|توافقی">عکس مناسبتی - توافقی</option>
-<option value="ویرایش و بازسازی عکس|توافقی">ویرایش و بازسازی عکس - توافقی</option>
+      <option value="تصویر با هوش مصنوعی|200">تصویر با هوش مصنوعی - ۲۰۰ هزار تومان</option>
+      <option value="پرتره و فشن|250">پرتره و فشن - ۲۵۰ هزار تومان</option>
+      <option value="عکس دونفره و خانوادگی|300">عکس دونفره و خانوادگی - ۳۰۰ هزار تومان</option>
+      <option value="عروسی و رسمی|400">عروسی و رسمی - ۴۰۰ هزار تومان</option>
+      <option value="پوستر تبلیغاتی|250">پوستر تبلیغاتی - ۲۵۰ هزار تومان</option>
+      <option value="انیمیشن کوتاه|600">انیمیشن کوتاه - ۶۰۰ هزار تومان</option>
 
-<option value="سفارش اختصاصی|توافقی">سفارش اختصاصی - توافقی</option>
-</select>
+      <option value="طراحی لوگو|توافقی">طراحی لوگو - توافقی</option>
+      <option value="عکس کودک و نوزاد|توافقی">عکس کودک و نوزاد - توافقی</option>
+      <option value="عکس عروسی و فرمالیته|توافقی">عکس عروسی و فرمالیته - توافقی</option>
+      <option value="طراحی پست و استوری|توافقی">طراحی پست و استوری - توافقی</option>
+      <option value="بنر و کاور تبلیغاتی|توافقی">بنر و کاور تبلیغاتی - توافقی</option>
+      <option value="عکس پروفایل اختصاصی|توافقی">عکس پروفایل اختصاصی - توافقی</option>
+      <option value="عکس مناسبتی|توافقی">عکس مناسبتی - توافقی</option>
+      <option value="ویرایش و بازسازی عکس|توافقی">ویرایش و بازسازی عکس - توافقی</option>
+      <option value="سفارش اختصاصی|توافقی">سفارش اختصاصی - توافقی</option>
 
-<label>تعداد تصاویر</label>
-<input type="number" id="quantity" min="1" value="1" required>
-<p id="totalPrice">مبلغ کل: ۲۰۰ هزار تومان</p><label>توضیحات سفارش</label>
-<textarea id="details" rows="4" placeholder="توضیحات و سلیقه خود را بنویسید"></textarea>
+    </select>
 
-<button class="btn" type="submit">آماده‌سازی سفارش</button>
-<p id="result"></p>
-</form>
+    <label for="quantity">تعداد تصاویر</label>
+    <input type="number" id="quantity" min="1" value="1" required>
 
-<a class="btn dark" href="https://rubika.ir/poplmkkj" target="_blank">>ارتباط با پشتیبانی روبیکا</a>
+    <p id="totalPrice">مبلغ کل: ۱۲۰ هزار تومان</p>
 
+    <label for="details">توضیحات سفارش</label>
+    <textarea id="details" rows="4" placeholder="توضیحات و سلیقه خود را بنویسید"></textarea>
 
+    <button class="btn" type="submit">آماده‌سازی پیش‌فاکتور</button>
+    <p id="result"></p>
 
+  </form>
+
+  <div style="text-align:center;margin-top:20px;">
+    <a class="btn dark" href="https://rubika.ir/poplmkkj" target="_blank" rel="noopener noreferrer">
+      ارتباط با پشتیبانی روبیکا
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Malek.AI | فروشگاه هوش مصنوعی ملک</p>
+  <p>هنر در کنار هوش مصنوعی</p>
+  <p>آیدی پشتیبانی: <span dir="ltr">@poplmkkj</span></p>
+  <a href="https://rubika.ir/poplmkkj" target="_blank" rel="noopener noreferrer">ارتباط با ما</a>
+</footer>
 
 <script>
 const form = document.getElementById("orderForm");
@@ -372,26 +568,45 @@ const quantityInput = document.getElementById("quantity");
 const totalPrice = document.getElementById("totalPrice");
 const result = document.getElementById("result");
 
-function updatePrice() {
-  const price = serviceSelect.value.split("|")[1];
+function getPriceData() {
+  const parts = serviceSelect.value.split("|");
+  const price = parts[1];
   const quantity = Math.max(1, Number(quantityInput.value) || 1);
 
   if (price === "توافقی") {
-    totalPrice.textContent = "مبلغ کل: توافقی";
-  } else {
-    const original = Number(price) * quantity;
-    const discount = original * 0.4;
-    const finalPrice = original - discount;
-
-    totalPrice.innerHTML =
-      "قیمت اولیه: <del>" +
-      original.toLocaleString("fa-IR") +
-      " هزار تومان</del><br>" +
-      "تخفیف جشنواره: ۴۰٪<br>" +
-      "مبلغ نهایی: " +
-      finalPrice.toLocaleString("fa-IR") +
-      " هزار تومان";
+    return {
+      original: null,
+      discount: null,
+      final: null
+    };
   }
+
+  const original = Number(price) * quantity;
+  const discount = original * 0.4;
+
+  return {
+    original,
+    discount,
+    final: original - discount
+  };
+}
+
+function updatePrice() {
+  const data = getPriceData();
+
+  if (data.final === null) {
+    totalPrice.textContent = "مبلغ کل: توافقی";
+    return;
+  }
+
+  totalPrice.innerHTML =
+    "قیمت اولیه: <del>" +
+    data.original.toLocaleString("fa-IR") +
+    " هزار تومان</del><br>" +
+    "تخفیف جشنواره: ۴۰٪<br>" +
+    "مبلغ نهایی: " +
+    data.final.toLocaleString("fa-IR") +
+    " هزار تومان";
 }
 
 serviceSelect.addEventListener("change", updatePrice);
@@ -414,46 +629,35 @@ form.addEventListener("submit", function(e) {
   const parts = serviceSelect.value.split("|");
   const service = parts[0];
   const price = parts[1];
+  const data = getPriceData();
 
- 
-const originalTotal = price === "توافقی"
-  ? null
-  : Number(price) * quantity;
+  const total = data.final === null
+    ? "توافقی"
+    : data.final.toLocaleString("fa-IR") + " هزار تومان";
 
-const discount = originalTotal === null
-  ? null
-  : originalTotal * 0.4;
+  const unitPrice = price === "توافقی"
+    ? "توافقی"
+    : Number(price).toLocaleString("fa-IR") + " هزار تومان";
 
-const finalTotal = originalTotal === null
-  ? null
-  : originalTotal - discount;
+  const originalText = data.original === null
+    ? "توافقی"
+    : data.original.toLocaleString("fa-IR") + " هزار تومان";
 
-const total = price === "توافقی"
-  ? "توافقی"
-  : finalTotal.toLocaleString("fa-IR") + " هزار تومان";
+  const discountText = data.discount === null
+    ? "توافقی"
+    : data.discount.toLocaleString("fa-IR") + " هزار تومان";
 
-const unitPrice = price === "توافقی"
-  ? "توافقی"
-  : Number(price).toLocaleString("fa-IR") + " هزار تومان";
+  const invoiceNumber = "MA-" + Date.now();
+  const invoiceDate = new Date().toLocaleDateString("fa-IR");
 
-const originalText = originalTotal === null
-  ? "توافقی"
-  : originalTotal.toLocaleString("fa-IR") + " هزار تومان";
+  const safe = value => String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
 
-const discountText = discount === null
-  ? "توافقی"
-  : discount.toLocaleString("fa-IR") + " هزار تومان";
-
-const invoiceNumber = "MA-" + Date.now();
-const invoiceDate = new Date().toLocaleDateString("fa-IR");
-
-const safe = value => String(value).replace(/[&<>"']/g, c => ({
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;"
-})[c]);
   const invoiceWindow = window.open("", "_blank");
 
   if (!invoiceWindow) {
@@ -468,14 +672,17 @@ const safe = value => String(value).replace(/[&<>"']/g, c => ({
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>فاکتور Malek.AI</title>
+      <title>پیش‌فاکتور Malek.AI</title>
+
       <style>
         body {
           font-family: Tahoma, sans-serif;
           background: #111;
           color: #eee;
           padding: 20px;
+          line-height: 2;
         }
+
         .invoice {
           max-width: 650px;
           margin: 20px auto;
@@ -484,16 +691,22 @@ const safe = value => String(value).replace(/[&<>"']/g, c => ({
           border-radius: 15px;
           background: #1b1b1b;
         }
-        h1, h2 { color: #d6b45b; }
+
+        h1, h2 {
+          color: #d6b45b;
+        }
+
         .line {
           border-bottom: 1px solid #555;
           padding: 13px 0;
         }
+
         .total {
           color: #e5c46b;
           font-size: 21px;
           font-weight: bold;
         }
+
         button {
           background: #c9a44c;
           color: #111;
@@ -502,36 +715,57 @@ const safe = value => String(value).replace(/[&<>"']/g, c => ({
           margin-top: 20px;
           border-radius: 8px;
           cursor: pointer;
+          font: inherit;
         }
+
         @media print {
-          body { background: white; color: black; }
-          .invoice { background: white; color: black; }
-          button { display: none; }
-          h1, h2, .total { color: #94701f; }
+          body {
+            background: white;
+            color: black;
+          }
+
+          .invoice {
+            background: white;
+            color: black;
+          }
+
+          button {
+            display: none;
+          }
+
+          h1, h2, .total {
+            color: #94701f;
+          }
         }
       </style>
     </head>
+
     <body>
       <div class="invoice">
         <h1>MALEK.AI</h1>
         <h2>پیش‌فاکتور سفارش</h2>
+
         <div class="line">شماره فاکتور: ${safe(invoiceNumber)}</div>
         <div class="line">تاریخ: ${safe(invoiceDate)}</div>
         <div class="line">نام مشتری: ${safe(name)}</div>
         <div class="line">راه ارتباطی: ${safe(contact)}</div>
         <div class="line">خدمات: ${safe(service)}</div>
         <div class="line">تعداد تصاویر: ${safe(quantity)}</div>
-       <div class="line">قیمت واحد: ${safe(unitPrice)}</div>
-<div class="line">قیمت کل قبل از تخفیف: ${safe(originalText)}</div>
-<div class="line">تخفیف جشنواره ۴۰٪: ${safe(discountText)}</div>
+        <div class="line">قیمت واحد: ${safe(unitPrice)}</div>
+        <div class="line">قیمت کل قبل از تخفیف: ${safe(originalText)}</div>
+        <div class="line">تخفیف جشنواره ۴۰٪: ${safe(discountText)}</div>
         <div class="line">توضیحات: ${safe(details || "ندارد")}</div>
+
         <p class="total">مبلغ نهایی: ${safe(total)}</p>
+
         <div style="background:#fff8e6;border:1px solid #c9a44c;padding:15px;border-radius:10px;margin-top:20px;text-align:center;color:#222;line-height:2;">
-<strong>📩 توجه مشتری گرامی</strong>
-<p>برای تأیید سفارش و بررسی یا تغییر قیمت، لطفاً تصویر پیش‌فاکتور را برای پشتیبانی Malek.AI ارسال کنید.</p>
-<p>قیمت نهایی پس از بررسی و تأیید پشتیبانی اعلام خواهد شد.</p>
-</div>
-<p>با تشکر از انتخاب Malek.AI</p>
+          <strong>📩 توجه مشتری گرامی</strong>
+          <p>برای تأیید سفارش و بررسی یا تغییر قیمت، لطفاً تصویر پیش‌فاکتور را برای پشتیبانی Malek.AI ارسال کنید.</p>
+          <p>قیمت نهایی پس از بررسی و تأیید پشتیبانی اعلام خواهد شد.</p>
+        </div>
+
+        <p>با تشکر از انتخاب Malek.AI</p>
+
         <button onclick="window.print()">
           چاپ / ذخیره PDF
         </button>
@@ -539,9 +773,11 @@ const safe = value => String(value).replace(/[&<>"']/g, c => ({
     </body>
     </html>
   `);
+
   invoiceWindow.document.close();
   result.textContent = "پیش‌فاکتور شما آماده شد.";
 });
 </script>
+
 </body>
 </html>
