@@ -32,6 +32,52 @@ input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;background:#111;
 button{border:0;cursor:pointer;font:inherit}
 footer{text-align:center;padding:30px;background:#080808;color:#aaa}
 footer a{color:#e4c36e}
+
+/* طراحی منظم گالری Malek.AI */
+#gallery .grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+#gallery .sample {
+  width: 100%;
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #171717;
+  border: 1px solid #c9a44c;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+}
+
+#gallery .sample img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 10px;
+}
+
+#gallery .sample p {
+  color: #e5c46b;
+  margin: 12px 0 4px;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  #gallery .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  #gallery .sample img {
+    height: 190px;
+  }
+}
 </style>
 </head>
 <body>
