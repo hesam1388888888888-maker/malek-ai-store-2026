@@ -4,323 +4,534 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Malek.AI؛ تولید تصاویر خاص، پرتره، عکس خانوادگی، پوستر تبلیغاتی و انیمیشن با هوش مصنوعی">
-<meta name="theme-color" content="#101010">
+<meta name="description" content="Malek.AI؛ طراحی و تولید تصاویر با هوش مصنوعی، پوستر، عکس‌های ترند، خانوادگی و انیمیشن کوتاه.">
+<meta name="theme-color" content="#080808">
 <title>Malek.AI | فروشگاه هوش مصنوعی ملک</title>
 
 <style>
-:root{
---bg:#101010;
---panel:#1b1b1b;
---gold:#d8b45d;
---gold2:#f0d58b;
---muted:#b9b3a7;
---line:#4b3d20;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;
-background:var(--bg);
-color:#f8f2e7;
-font-family:Tahoma,Arial,sans-serif;
-line-height:2;
-}
-a{color:inherit}
-header{
-position:sticky;
-top:0;
-z-index:20;
-background:rgba(12,12,12,.96);
-backdrop-filter:blur(10px);
-padding:12px 6%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:18px;
-border-bottom:1px solid var(--line);
-}
-.logo{
-font-size:25px;
-font-weight:900;
-color:var(--gold);
-text-decoration:none;
-direction:ltr;
-white-space:nowrap;
-}
-nav{
-display:flex;
-align-items:center;
-justify-content:center;
-flex-wrap:wrap;
-gap:5px;
-}
-nav a{
-font-size:13px;
-text-decoration:none;
-color:#eee;
-padding:5px 9px;
-border-radius:7px;
-}
-nav a:hover{
-color:var(--gold);
-background:#211c11;
-}
-.btn{
-display:inline-block;
-background:var(--gold);
-color:#17120a;
-padding:10px 20px;
-border-radius:8px;
-text-decoration:none;
-font-weight:bold;
-border:1px solid var(--gold);
-cursor:pointer;
-margin:5px;
-}
-.btn:hover{filter:brightness(1.08)}
-.btn.dark{
-background:transparent;
-color:var(--gold2);
-border-color:#9c7d37;
-}
-.hero{
-text-align:center;
-padding:80px 20px 70px;
-background:radial-gradient(ellipse at top,#352813 0,#17140e 43%,#101010 78%);
-}
-.hero .eyebrow{
-color:var(--gold);
-letter-spacing:2px;
-direction:ltr;
-}
-.hero h1{
-font-size:clamp(30px,5vw,48px);
-line-height:1.5;
-color:var(--gold2);
-margin:8px 0;
-}
-.hero p{
-color:#ddd;
-max-width:760px;
-margin:12px auto 22px;
-}
-section{
-padding:55px 7%;
-scroll-margin-top:85px;
-}
-h2{
-text-align:center;
-color:var(--gold2);
-margin:0 0 25px;
-font-size:27px;
-}
-.section-lead{
-text-align:center;
-color:var(--muted);
-margin:-12px auto 28px;
-max-width:760px;
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:18px;
-}
-.item{
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:13px;
-padding:20px;
-text-align:center;
-}
-.item h3{
-color:var(--gold2);
-margin:0 0 8px;
-font-size:18px;
-}
-.item p{
-color:#d2ccc0;
-margin:6px 0;
-}
-.price{
-color:var(--gold2);
-font-weight:bold;
-}
-.price del{
-color:#9e9688;
-font-weight:normal;
-}
-.festival{
-max-width:1100px;
-margin:30px auto;
-background:linear-gradient(135deg,#111,#2b2110);
-border:1px solid var(--gold);
-border-radius:18px;
-padding:30px 20px;
-text-align:center;
-}
-.festival .symbol{font-size:34px}
-.discount{
-font-size:25px;
-font-weight:bold;
-color:var(--gold2);
+:root {
+  --gold: #d4af37;
+  --gold-light: #f5d979;
+  --bg: #080808;
+  --panel: #151515;
+  --text: #f5f5f5;
+  --muted: #b8b8b8;
 }
 
-/* گالری نمونه‌کارها */
-.gallery-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:18px;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-.sample{
-min-width:0;
-background:#191919;
-border:1px solid var(--line);
-border-radius:13px;
-padding:9px;
-overflow:hidden;
-text-align:center;
+
+html {
+  scroll-behavior: smooth;
 }
-.sample button{
-display:block;
-width:100%;
-padding:0;
-background:transparent;
-border:0;
-cursor:zoom-in;
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.9;
 }
-.sample img{
-width:100%;
-aspect-ratio:3/4;
-object-fit:contain;
-display:block;
-border-radius:8px;
-background:#242424;
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
-.sample p{
-color:var(--gold2);
-margin:8px 0 2px;
-font-weight:bold;
+
+button, input, select, textarea {
+  font: inherit;
 }
-.gallery-note{
-text-align:center;
-color:var(--muted);
-font-size:13px;
-margin:0 0 22px;
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
 }
-.review-box{
-max-width:700px;
-margin:auto;
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
 }
-form{
-max-width:700px;
-margin:auto;
-background:var(--panel);
-padding:25px;
-border:1px solid var(--line);
-border-radius:14px;
+
+header {
+  background: rgba(8,8,8,.96);
+  border-bottom: 1px solid rgba(212,175,55,.3);
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
-label{
-display:block;
-color:var(--gold2);
-margin-top:8px;
+
+.navbar {
+  min-height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
 }
-input,select,textarea{
-width:100%;
-padding:12px;
-margin:6px 0 13px;
-background:#101010;
-color:white;
-border:1px solid #66542a;
-border-radius:7px;
-font:inherit;
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--gold);
+  direction: ltr;
+  white-space: nowrap;
 }
-input:focus,select:focus,textarea:focus{
-outline:1px solid var(--gold);
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #ddd;
 }
-#totalPrice{
-background:#121212;
-border:1px dashed #80672f;
-border-radius:8px;
-padding:10px;
-color:var(--gold2);
+
+.nav-links a:hover {
+  color: var(--gold);
 }
-.channel{
-background:linear-gradient(135deg,#111,#292015);
-border:1px solid var(--gold);
-border-radius:18px;
-text-align:center;
-max-width:1100px;
-margin:25px auto;
+
+.hero {
+  text-align: center;
+  padding: 85px 15px 75px;
+  background:
+    radial-gradient(ellipse at center, rgba(212,175,55,.13), transparent 65%);
 }
-footer{
-text-align:center;
-padding:28px 15px;
-background:#080808;
-color:#aaa;
-border-top:1px solid #282318;
+
+.hero .tag {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid rgba(212,175,55,.5);
+  border-radius: 30px;
+  padding: 5px 17px;
+  margin-bottom: 18px;
+  font-size: 13px;
 }
-footer strong{color:var(--gold)}
-#lightbox{
-position:fixed;
-inset:0;
-z-index:100;
-background:rgba(0,0,0,.92);
-display:none;
-align-items:center;
-justify-content:center;
-padding:20px;
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.7;
+  margin-bottom: 15px;
 }
-#lightbox.open{display:flex}
-#lightbox img{
-max-width:min(94vw,900px);
-max-height:88vh;
-object-fit:contain;
-border:1px solid var(--gold);
-border-radius:10px;
+
+.hero h1 span {
+  color: var(--gold);
 }
-#lightboxClose{
-position:absolute;
-top:12px;
-left:18px;
-background:#d8b45d;
-color:#111;
-border:0;
-border-radius:8px;
-padding:5px 14px;
-font-size:24px;
-cursor:pointer;
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
 }
-@media(max-width:850px){
-header{
-position:relative;
-flex-direction:column;
-padding:12px 4%;
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
 }
-nav{gap:2px}
-nav a{font-size:12px}
-.hero{padding-top:55px}
+
+.btn {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  padding: 10px 23px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+  text-align: center;
 }
-@media(max-width:700px){
-section{padding:40px 4%}
-.gallery-grid{
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:11px;
+
+.btn.gold {
+  background: var(--gold);
+  color: #111;
 }
-.sample{padding:6px}
-.sample p{font-size:13px}
-.grid{
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
+
+.btn.dark {
+  background: transparent;
+  color: var(--gold);
 }
-.item{padding:13px}
-.item h3{font-size:15px}
-.item p{font-size:13px}
-form{padding:16px}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
 }
-@media(max-width:380px){
-.grid{grid-template-columns:1fr}
-.gallery-grid{gap:8px}
+
+section {
+  padding: 65px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-title h2 {
+  color: var(--gold);
+  font-size: 27px;
+  margin-bottom: 7px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.festival {
+  background: linear-gradient(135deg, #211b0b, #111);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: 25px;
+}
+
+.festival h2 {
+  color: var(--gold-light);
+  font-size: 26px;
+}
+
+.discount {
+  font-size: 43px;
+  font-weight: bold;
+  color: var(--gold);
+  direction: ltr;
+  margin: 5px 0;
+}
+
+.festival p {
+  color: #ddd;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 17px;
+}
+
+.service-card {
+  background: var(--panel);
+  border: 1px solid #292929;
+  border-radius: 14px;
+  padding: 20px;
+  transition: .2s;
+}
+
+.service-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.service-card h3 {
+  color: var(--gold-light);
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 48px;
+}
+
+.price {
+  margin-top: 13px;
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.price small {
+  color: #aaa;
+  font-weight: normal;
+}
+
+/* Portfolio */
+
+#gallery {
+  background: #0d0d0d;
+}
+
+.gallery-note {
+  text-align: center;
+  color: var(--muted);
+  margin: -15px 0 25px;
+  font-size: 13px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 18px;
+}
+
+.sample {
+  background: #181818;
+  border: 1px solid #292929;
+  border-radius: 13px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.sample:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.sample img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #222;
+}
+
+.sample figcaption {
+  text-align: center;
+  padding: 10px;
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+/* Lightbox */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.94);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox.show {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  left: 22px;
+  color: white;
+  font-size: 35px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Reviews */
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 17px;
+}
+
+.review {
+  background: var(--panel);
+  border: 1px solid #292929;
+  padding: 20px;
+  border-radius: 13px;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.review strong {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+/* Order */
+
+.order-box {
+  max-width: 750px;
+  margin: auto;
+  background: var(--panel);
+  border: 1px solid rgba(212,175,55,.4);
+  border-radius: 17px;
+  padding: 25px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  display: block;
+  color: var(--gold-light);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: #090909;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 11px;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--gold);
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.calculation {
+  background: #0b0b0b;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 17px;
+  margin: 18px 0;
+}
+
+.calculation p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 5px 0;
+  color: #ccc;
+  font-size: 14px;
+}
+
+.calculation strong {
+  color: var(--gold);
+}
+
+.total {
+  border-top: 1px solid #444;
+  padding-top: 10px;
+  margin-top: 10px !important;
+  font-size: 17px !important;
+}
+
+.form-message {
+  color: var(--gold);
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* Contact */
+
+.contact-box {
+  text-align: center;
+  background: linear-gradient(135deg,#1c180c,#101010);
+  border: 1px solid rgba(212,175,55,.5);
+  border-radius: 16px;
+  padding: 30px 20px;
+}
+
+.contact-box h2 {
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.contact-box p {
+  color: #ccc;
+  margin-bottom: 15px;
+}
+
+.contact-id {
+  color: var(--gold-light);
+  direction: ltr;
+  display: inline-block;
+  margin-top: 12px;
+}
+
+footer {
+  border-top: 1px solid #292929;
+  text-align: center;
+  padding: 23px 10px;
+  color: #999;
+  font-size: 12px;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    padding: 12px 0;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .services-grid,
+  .reviews-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .hero {
+    padding: 55px 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .services-grid,
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .sample figcaption {
+    font-size: 11px;
+  }
+
+  .order-box {
+    padding: 15px;
+  }
 }
 </style>
 </head>
@@ -328,564 +539,635 @@ form{padding:16px}
 <body>
 
 <header>
-<a class="logo" href="#home">Malek.AI</a>
+  <div class="container navbar">
+    <a class="logo" href="#home">Malek.AI</a>
 
-<nav aria-label="منوی اصلی">
-<a href="#festival">جشنواره</a>
-<a href="#services">خدمات</a>
-<a href="#gallery">نمونه‌کارها</a>
-<a href="#reviews">نظرات</a>
-<a href="#order">ثبت سفارش</a>
-</nav>
-
-<a class="btn dark" href="https://rubika.ir/poplmkkj" target="_blank" rel="noopener noreferrer">
-پشتیبانی
-</a>
+    <nav class="nav-links">
+      <a href="#festival">جشنواره</a>
+      <a href="#services">خدمات</a>
+      <a href="#gallery">نمونه‌کارها</a>
+      <a href="#reviews">نظرات</a>
+      <a href="#order">ثبت سفارش</a>
+      <a href="#contact">ارتباط</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
-<div class="eyebrow">ART MEETS ARTIFICIAL INTELLIGENCE</div>
-<h1>جایی که هنر و هوش مصنوعی به هم می‌رسند</h1>
-<p>
-ساخت تصاویر خاص و خلاقانه، پرتره، عکس‌های خانوادگی،
-طراحی پوستر و انیمیشن کوتاه؛ مطابق سلیقه و ایده شما.
-</p>
-<a class="btn" href="#order">ثبت درخواست</a>
-<a class="btn dark" href="#gallery">مشاهده نمونه‌کارها</a>
-</section>
+  <div class="container">
+    <span class="tag">دنیای خلاقیت با هوش مصنوعی</span>
 
-<section class="festival" id="festival">
-<div class="symbol">🎁 ✨ 🤖</div>
-<h2>جشنواره ویژه Malek.AI</h2>
-<p class="discount">۴۰٪ تخفیف ویژه</p>
-<p>خدمات قیمت‌دار را با تخفیف جشنواره سفارش دهید.</p>
-<a class="btn" href="#order">ثبت سفارش با تخفیف</a>
-<p style="font-size:13px;color:#c8b98f">
-Malek.AI | خلاقیت بدون مرز
-</p>
+    <h1>
+      جایی که هنر و <span>هوش مصنوعی</span><br>
+      به هم می‌رسند
+    </h1>
+
+    <p>
+      با Malek.AI ایده‌های خود را به تصاویر خاص و متفاوت تبدیل کنید.
+      طراحی تصاویر شخصی، خانوادگی، تبلیغاتی و انیمیشن کوتاه با کمک هوش مصنوعی.
+    </p>
+
+    <div class="actions">
+      <a href="#order" class="btn gold">ثبت سفارش</a>
+      <a href="#gallery" class="btn dark">مشاهده نمونه‌کارها</a>
+    </div>
+
+    <div class="festival" id="festival">
+      <h2>جشنواره ویژه Malek.AI</h2>
+      <div class="discount">40% OFF</div>
+      <p>از تخفیف ویژه خدمات ما استفاده کنید.</p>
+      <a href="#order" class="btn gold" style="margin-top:15px">
+        استفاده از تخفیف
+      </a>
+    </div>
+  </div>
 </section>
 
 <section id="services">
-<h2>خدمات Malek.AI</h2>
-<p class="section-lead">
-از ایده تا تصویر نهایی؛ خدمات متنوع با امکان سفارش اختصاصی
-</p>
+  <div class="container">
+    <div class="section-title">
+      <h2>خدمات ما</h2>
+      <p>ایده شما، خلاقیت ما</p>
+    </div>
 
-<div class="grid">
+    <div class="services-grid">
 
-<article class="item">
-<h3>تصویر با هوش مصنوعی</h3>
-<p>ساخت تصاویر خاص با سلیقه شما</p>
-<div class="price"><del>۲۰۰ هزار تومان</del><br>۱۲۰ هزار تومان</div>
-</article>
+      <article class="service-card">
+        <h3>تولید تصویر با هوش مصنوعی</h3>
+        <p>ساخت تصاویر خاص و خلاقانه مطابق سلیقه شما.</p>
+        <div class="price">۲۰۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>پرتره و فشن</h3>
-<p>پرتره و استایل‌های جذاب</p>
-<div class="price"><del>۲۵۰ هزار تومان</del><br>۱۵۰ هزار تومان</div>
-</article>
+      <article class="service-card">
+        <h3>عکس پرتره و چهره</h3>
+        <p>ساخت تصاویر پرتره با سبک‌های متنوع.</p>
+        <div class="price">۲۵۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>عکس دونفره و خانوادگی</h3>
-<p>ثبت لحظه‌های خاطره‌انگیز</p>
-<div class="price"><del>۳۰۰ هزار تومان</del><br>۱۸۰ هزار تومان</div>
-</article>
+      <article class="service-card">
+        <h3>عکس مزونی و فشن</h3>
+        <p>طراحی تصاویر شیک و تبلیغاتی پوشاک.</p>
+        <div class="price">۲۵۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>عروسی و رسمی</h3>
-<p>تصاویر ویژه و ماندگار</p>
-<div class="price"><del>۴۰۰ هزار تومان</del><br>۲۴۰ هزار تومان</div>
-</article>
+      <article class="service-card">
+        <h3>عکس دونفره و زوجی</h3>
+        <p>ساخت تصاویر دونفره با فضاسازی دلخواه.</p>
+        <div class="price">۳۰۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>پوستر تبلیغاتی</h3>
-<p>طراحی پوستر اختصاصی</p>
-<div class="price"><del>۲۵۰ هزار تومان</del><br>۱۵۰ هزار تومان</div>
-</article>
+      <article class="service-card">
+        <h3>عکس خانوادگی</h3>
+        <p>ساخت تصاویر خانوادگی با طراحی اختصاصی.</p>
+        <div class="price">۳۰۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>انیمیشن کوتاه</h3>
-<p>ساخت کلیپ‌های کوتاه</p>
-<div class="price"><del>۶۰۰ هزار تومان</del><br>۳۶۰ هزار تومان</div>
-</article>
+      <article class="service-card">
+        <h3>عکس مادر و فرزندی</h3>
+        <p>طراحی تصاویر خاطره‌انگیز مادر و فرزند.</p>
+        <div class="price">۳۰۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>طراحی لوگو</h3>
-<p>هویت بصری و لوگوی اختصاصی</p>
-<div class="price">توافقی</div>
-</article>
+      <article class="service-card">
+        <h3>عکس عروسی و مجلسی</h3>
+        <p>ساخت تصاویر رسمی و عروسی با سبک دلخواه.</p>
+        <div class="price">۴۰۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>عکس کودک و نوزاد</h3>
-<p>تصاویر خاطره‌انگیز کودکانه</p>
-<div class="price">توافقی</div>
-</article>
+      <article class="service-card">
+        <h3>طراحی پوستر</h3>
+        <p>پوستر تبلیغاتی، مناسبتی و معرفی کسب‌وکار.</p>
+        <div class="price">۲۵۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>عکس عروسی و فرمالیته</h3>
-<p>تصاویر عاشقانه و مجلسی</p>
-<div class="price">توافقی</div>
-</article>
+      <article class="service-card">
+        <h3>عکس‌های ترند</h3>
+        <p>تولید تصاویر با سبک‌ها و ایده‌های روز.</p>
+        <div class="price">۲۵۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>طراحی پست و استوری</h3>
-<p>محتوای شبکه‌های اجتماعی</p>
-<div class="price">توافقی</div>
-</article>
+      <article class="service-card">
+        <h3>عکس مناسبتی</h3>
+        <p>تصاویر ویژه جشن‌ها و مناسبت‌های مختلف.</p>
+        <div class="price">۲۵۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>بنر و کاور تبلیغاتی</h3>
-<p>طراحی بنر و کاور حرفه‌ای</p>
-<div class="price">توافقی</div>
-</article>
+      <article class="service-card">
+        <h3>عکس تبلیغاتی محصول</h3>
+        <p>طراحی تصویر جذاب برای معرفی محصولات.</p>
+        <div class="price">۲۵۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>عکس پروفایل اختصاصی</h3>
-<p>تصاویر خاص برای پروفایل</p>
-<div class="price">توافقی</div>
-</article>
+      <article class="service-card">
+        <h3>تصویر اختصاصی</h3>
+        <p>ساخت تصویر براساس ایده و توضیحات مشتری.</p>
+        <div class="price">۲۰۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>عکس مناسبتی</h3>
-<p>تصاویر ویژه جشن‌ها و مناسبت‌ها</p>
-<div class="price">توافقی</div>
-</article>
+      <article class="service-card">
+        <h3>انیمیشن کوتاه</h3>
+        <p>تبدیل ایده و تصاویر به ویدئوی کوتاه.</p>
+        <div class="price">۶۰۰,۰۰۰ تومان</div>
+      </article>
 
-<article class="item">
-<h3>ویرایش و بازسازی عکس</h3>
-<p>بهبود و تغییر خلاقانه تصاویر</p>
-<div class="price">توافقی</div>
-</article>
+      <article class="service-card">
+        <h3>طراحی سفارشی ویژه</h3>
+        <p>پروژه‌های خاص با جزئیات و درخواست اختصاصی.</p>
+        <div class="price">توافقی</div>
+      </article>
 
-</div>
+    </div>
+  </div>
 </section>
 
-<!-- بخش مستقل نمونه‌کارها -->
 <section id="gallery">
-<h2>نمونه‌کارهای ما</h2>
-<p class="gallery-note">
-برای مشاهده هر نمونه با اندازه بزرگ‌تر، روی تصویر بزنید.
-</p>
+  <div class="container">
+    <div class="section-title">
+      <h2>نمونه‌کارهای Malek.AI</h2>
+      <p>گوشه‌ای از دنیای خلاقیت و طراحی ما</p>
+    </div>
 
-<div class="gallery-grid">
+    <p class="gallery-note">
+      برای مشاهده هر تصویر در اندازه بزرگ‌تر، روی آن کلیک کنید.
+    </p>
 
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-26%20193003.png" alt="پرتره زمستانی" loading="lazy">
-</button>
-<p>پرتره زمستانی</p>
-</article>
+    <div class="gallery-grid">
 
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-26%20204228.png" alt="فشن و استایل" loading="lazy">
-</button>
-<p>فشن و استایل</p>
-</article>
+      <figure class="sample">
+        <img src="HooshaAI_2026_12_28_113108.jpg"
+             alt="نمونه کار هوش مصنوعی ۱"
+             loading="lazy">
+        <figcaption>نمونه‌کار شماره ۱</figcaption>
+      </figure>
 
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-26%20204315.png" alt="پرتره نزدیک" loading="lazy">
-</button>
-<p>پرتره نزدیک</p>
-</article>
+      <figure class="sample">
+        <img src="HooshaAI_2026_12_28_113115.jpg"
+             alt="نمونه کار هوش مصنوعی ۲"
+             loading="lazy">
+        <figcaption>نمونه‌کار شماره ۲</figcaption>
+      </figure>
 
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/%D8%AA%D8%B5%D9%88%DB%8C%D8%B1%20%D8%B5%D9%81%D8%AD%D9%87%202026-12-15%20150607.png" alt="جزئیات زیبایی" loading="lazy">
-</button>
-<p>جزئیات زیبایی</p>
-</article>
+      <figure class="sample">
+        <img src="HooshaAI_2026_12_28_113120.jpg"
+             alt="نمونه کار هوش مصنوعی ۳"
+             loading="lazy">
+        <figcaption>نمونه‌کار شماره ۳</figcaption>
+      </figure>
 
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/yalda-dog.webp" alt="نمونه‌کار مناسبتی حیوان خانگی" loading="lazy">
-</button>
-<p>نمونه‌کار مناسبتی</p>
-</article>
+      <figure class="sample">
+        <img src="HooshaAI_2026_12_28_113124.jpg"
+             alt="نمونه کار هوش مصنوعی ۴"
+             loading="lazy">
+        <figcaption>نمونه‌کار شماره ۴</figcaption>
+      </figure>
 
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/dove-portrait.webp" alt="پرتره هنری با کبوتر" loading="lazy">
-</button>
-<p>پرتره هنری</p>
-</article>
+      <figure class="sample">
+        <img src="HooshaAI_2026_12_28_113129.jpg"
+             alt="نمونه کار هوش مصنوعی ۵"
+             loading="lazy">
+        <figcaption>نمونه‌کار شماره ۵</figcaption>
+      </figure>
 
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/yalda-mens-style.webp" alt="استایل مردانه مناسبتی" loading="lazy">
-</button>
-<p>استایل مردانه</p>
-</article>
+      <figure class="sample">
+        <img src="HooshaAI_2026_12_28_113201.jpg"
+             alt="نمونه کار هوش مصنوعی ۶"
+             loading="lazy">
+        <figcaption>نمونه‌کار شماره ۶</figcaption>
+      </figure>
 
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/yalda-portrait.webp" alt="پرتره مناسبتی" loading="lazy">
-</button>
-<p>پرتره مناسبتی</p>
-</article>
+      <figure class="sample">
+        <img src="HooshaAI_2026_12_28_113205.jpg"
+             alt="نمونه کار هوش مصنوعی ۷"
+             loading="lazy">
+        <figcaption>نمونه‌کار شماره ۷</figcaption>
+      </figure>
 
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/mother-daughter-bouquet.jpg" alt="پرتره مادر و فرزند با گل" loading="lazy">
-</button>
-<p>پرتره مادر و فرزند</p>
-</article>
+      <figure class="sample">
+        <img src="assets/portfolio/تصویر صفحه 2026-12-15 150607.png"
+             alt="نمونه‌کار قبلی Malek AI"
+             loading="lazy">
+        <figcaption>نمونه‌کار قبلی</figcaption>
+      </figure>
 
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/mother-daughter-portrait.webp" alt="پرتره خانوادگی" loading="lazy">
-</button>
-<p>پرتره خانوادگی</p>
-</article>
-
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/black-white-family.webp" alt="پرتره سیاه و سفید خانوادگی" loading="lazy">
-</button>
-<p>پرتره سیاه‌وسفید</p>
-</article>
-
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/city-couple.webp" alt="پرتره دونفره در فضای شهری" loading="lazy">
-</button>
-<p>پرتره دونفره</p>
-</article>
-
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/city-mens-portrait.webp" alt="پرتره مردانه در فضای شهری" loading="lazy">
-</button>
-<p>پرتره شهری</p>
-</article>
-
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/night-city-portrait.webp" alt="پرتره در منظره شب شهر" loading="lazy">
-</button>
-<p>پرتره شبانه</p>
-</article>
-
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/horse-fashion.webp" alt="نمونه فشن با اسب" loading="lazy">
-</button>
-<p>فشن و فضای باز</p>
-</article>
-
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/car-fashion.webp" alt="نمونه فشن کنار خودرو" loading="lazy">
-</button>
-<p>فشن و خودرو</p>
-</article>
-
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/car-portrait.webp" alt="پرتره داخل خودرو" loading="lazy">
-</button>
-<p>پرتره داخل خودرو</p>
-</article>
-
-<article class="sample">
-<button type="button" aria-label="نمایش بزرگ نمونه‌کار">
-<img src="assets/portfolio/elegant-couple.webp" alt="پرتره دونفره رسمی" loading="lazy">
-</button>
-<p>پرتره دونفره رسمی</p>
-</article>
-
-</div>
+    </div>
+  </div>
 </section>
+
+<div class="lightbox" id="lightbox" aria-label="نمایش تصویر بزرگ">
+  <button class="lightbox-close" id="closeLightbox" aria-label="بستن">×</button>
+  <img id="lightboxImage" src="" alt="نمایش بزرگ نمونه‌کار">
+</div>
 
 <section id="reviews">
-<h2>نظرات و رضایت مشتریان</h2>
+  <div class="container">
+    <div class="section-title">
+      <h2>نظرات مشتریان</h2>
+      <p>تجربه همکاری با Malek.AI</p>
+    </div>
 
-<div class="item review-box">
-<h3>⭐ نظرات شما</h3>
-<p>هنوز نظری ثبت نشده است.</p>
-<p>به‌زودی نظرات تأییدشده مشتریان در این بخش قرار می‌گیرند.</p>
-<a class="btn dark" href="https://rubika.ir/poplmkkj" target="_blank" rel="noopener noreferrer">
-ارسال نظر برای پشتیبانی
-</a>
-</div>
-</section>
+    <div class="reviews-grid">
+      <div class="review">
+        <strong>تجربه مشتری</strong>
+        طراحی تصاویر مطابق سلیقه و ایده موردنظر.
+      </div>
 
-<section class="channel" id="channel-invite">
-<div style="font-size:32px">✨ 🤖 ✨</div>
-<h2>دنیای جدید Malek.AI</h2>
-<p>
-برای مشاهده جزئیات خدمات، ایده‌ها، جدیدترین نمونه‌کارها
-و اطلاعیه‌ها به کانال رسمی ما بپیوندید.
-</p>
-<a class="btn" href="https://rubika.ir/joinc/FGHECJBG0QSIKOCIJERPPANUIECNOCCH" target="_blank" rel="noopener noreferrer">
-عضویت در کانال Malek.AI
-</a>
+      <div class="review">
+        <strong>تجربه مشتری</strong>
+        تنوع سبک‌ها و ایده‌های جذاب برای تصاویر.
+      </div>
+
+      <div class="review">
+        <strong>تجربه مشتری</strong>
+        امکان سفارش تصاویر اختصاصی و متفاوت.
+      </div>
+    </div>
+
+    <p style="text-align:center;color:#888;font-size:11px;margin-top:12px">
+      نمونه متن نمایشی؛ پس از دریافت بازخورد واقعی مشتریان، این قسمت را به‌روزرسانی کنید.
+    </p>
+  </div>
 </section>
 
 <section id="order">
-<h2>ثبت سفارش در Malek.AI</h2>
-<p class="section-lead">
-اطلاعات سفارش را وارد کنید تا پیش‌فاکتور برای شما آماده شود.
-</p>
+  <div class="container">
+    <div class="section-title">
+      <h2>ثبت سفارش</h2>
+      <p>اطلاعات سفارش خود را وارد کنید و پیش‌فاکتور بگیرید.</p>
+    </div>
 
-<form id="orderForm">
+    <div class="order-box">
+      <form id="orderForm">
 
-<label for="name">نام شما</label>
-<input id="name" name="name" required maxlength="80" placeholder="نام خود را وارد کنید">
+        <div class="form-grid">
 
-<label for="contact">راه ارتباطی شما</label>
-<input id="contact" name="contact" required maxlength="100" placeholder="شماره تماس یا آیدی">
+          <div class="field">
+            <label for="name">نام و نام خانوادگی</label>
+            <input id="name" type="text" required
+                   placeholder="نام شما">
+          </div>
 
-<label for="service">انتخاب خدمات</label>
-<select id="service" name="service" required>
-<option value="تصویر با هوش مصنوعی|200">تصویر با هوش مصنوعی - ۲۰۰ هزار تومان</option>
-<option value="پرتره و فشن|250">پرتره و فشن - ۲۵۰ هزار تومان</option>
-<option value="عکس دونفره و خانوادگی|300">عکس دونفره و خانوادگی - ۳۰۰ هزار تومان</option>
-<option value="عروسی و رسمی|400">عروسی و رسمی - ۴۰۰ هزار تومان</option>
-<option value="پوستر تبلیغاتی|250">پوستر تبلیغاتی - ۲۵۰ هزار تومان</option>
-<option value="انیمیشن کوتاه|600">انیمیشن کوتاه - ۶۰۰ هزار تومان</option>
-<option value="طراحی لوگو|توافقی">طراحی لوگو - توافقی</option>
-<option value="عکس کودک و نوزاد|توافقی">عکس کودک و نوزاد - توافقی</option>
-<option value="عکس عروسی و فرمالیته|توافقی">عکس عروسی و فرمالیته - توافقی</option>
-<option value="طراحی پست و استوری|توافقی">طراحی پست و استوری - توافقی</option>
-<option value="بنر و کاور تبلیغاتی|توافقی">بنر و کاور تبلیغاتی - توافقی</option>
-<option value="عکس پروفایل اختصاصی|توافقی">عکس پروفایل اختصاصی - توافقی</option>
-<option value="عکس مناسبتی|توافقی">عکس مناسبتی - توافقی</option>
-<option value="ویرایش و بازسازی عکس|توافقی">ویرایش و بازسازی عکس - توافقی</option>
-<option value="سفارش اختصاصی|توافقی">سفارش اختصاصی - توافقی</option>
-</select>
+          <div class="field">
+            <label for="contactInfo">راه ارتباطی</label>
+            <input id="contactInfo" type="text" required
+                   placeholder="آیدی یا شماره تماس">
+          </div>
 
-<label for="quantity">تعداد تصاویر / موارد</label>
-<input type="number" id="quantity" name="quantity" min="1" max="99" value="1" required>
+          <div class="field">
+            <label for="service">انتخاب خدمات</label>
+            <select id="service" required>
+              <option value="">انتخاب کنید</option>
+              <option value="200000">تولید تصویر با هوش مصنوعی</option>
+              <option value="250000">عکس پرتره و فشن</option>
+              <option value="300000">عکس دونفره و خانوادگی</option>
+              <option value="400000">عکس عروسی و مجلسی</option>
+              <option value="250000">طراحی پوستر</option>
+              <option value="250000">عکس ترند و مناسبتی</option>
+              <option value="250000">عکس تبلیغاتی محصول</option>
+              <option value="600000">انیمیشن کوتاه</option>
+              <option value="200000">تصویر اختصاصی</option>
+              <option value="0">طراحی سفارشی ویژه - توافقی</option>
+            </select>
+          </div>
 
-<p id="totalPrice" aria-live="polite">
-مبلغ کل: ۱۲۰ هزار تومان پس از تخفیف
-</p>
+          <div class="field">
+            <label for="quantity">تعداد</label>
+            <input id="quantity" type="number"
+                   min="1" max="50" value="1" required>
+          </div>
 
-<label for="details">توضیحات سفارش</label>
-<textarea id="details" name="details" rows="4" maxlength="1000" placeholder="توضیحات و سلیقه خود را بنویسید"></textarea>
+          <div class="field full">
+            <label for="details">توضیحات سفارش</label>
+            <textarea id="details"
+                      placeholder="ایده، سبک تصویر و توضیحات خود را بنویسید..."></textarea>
+          </div>
 
-<button class="btn" type="submit">آماده‌سازی پیش‌فاکتور</button>
-<p id="result" aria-live="polite"></p>
+        </div>
 
-</form>
+        <div class="calculation">
+          <p>
+            <span>قیمت پایه</span>
+            <strong id="basePrice">۰ تومان</strong>
+          </p>
 
-<div style="text-align:center;margin-top:18px">
-<a class="btn dark" href="https://rubika.ir/poplmkkj" target="_blank" rel="noopener noreferrer">
-ارتباط با پشتیبانی روبیکا
-</a>
-<p style="color:var(--gold);font-weight:bold">
-آیدی پشتیبانی: <span dir="ltr">@poplmkkj</span>
-</p>
-</div>
+          <p>
+            <span>تخفیف جشنواره (۴۰٪)</span>
+            <strong id="discountPrice">۰ تومان</strong>
+          </p>
+
+          <p class="total">
+            <span>مبلغ نهایی</span>
+            <strong id="finalPrice">۰ تومان</strong>
+          </p>
+        </div>
+
+        <button type="submit" class="btn gold" style="width:100%">
+          صدور پیش‌فاکتور
+        </button>
+
+        <p id="result" class="form-message"></p>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h2>با Malek.AI در ارتباط باشید</h2>
+
+      <p>
+        برای مشاهده مدل‌های بیشتر، دریافت اطلاعات خدمات و ثبت سفارش
+        با پشتیبانی ما در ارتباط باشید.
+      </p>
+
+      <a class="btn gold"
+         href="https://rubika.ir/poplmkkj"
+         target="_blank"
+         rel="noopener noreferrer">
+        ارتباط با پشتیبانی روبیکا
+      </a>
+
+      <br>
+
+      <span class="contact-id">@poplmkkj</span>
+
+      <br><br>
+
+      <a class="btn dark"
+         href="https://rubika.ir/joinc/FGHECJBG0QSIKOCIJERPPANUIECNOCCH"
+         target="_blank"
+         rel="noopener noreferrer">
+        عضویت در کانال رسمی
+      </a>
+    </div>
+  </div>
 </section>
 
 </main>
 
 <footer>
-<strong>Malek.AI</strong> | هنر در کنار هوش مصنوعی
-<p>برای سفارش و پیگیری، با پشتیبانی در روبیکا در ارتباط باشید.</p>
-<a href="https://rubika.ir/poplmkkj" target="_blank" rel="noopener noreferrer">@poplmkkj</a>
-<p style="font-size:12px">© Malek.AI</p>
+  <p>
+    تمامی حقوق متعلق به <strong>Malek.AI</strong> است.
+  </p>
+  <p>جایی که هنر و هوش مصنوعی به هم می‌رسند.</p>
 </footer>
 
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
-<button id="lightboxClose" type="button" aria-label="بستن">×</button>
-<img id="lightboxImage" src="" alt="">
-</div>
-
 <script>
-const form = document.getElementById("orderForm");
-const serviceSelect = document.getElementById("service");
-const quantityInput = document.getElementById("quantity");
-const totalPrice = document.getElementById("totalPrice");
+const service = document.getElementById("service");
+const quantity = document.getElementById("quantity");
+
+const basePriceElement = document.getElementById("basePrice");
+const discountPriceElement = document.getElementById("discountPrice");
+const finalPriceElement = document.getElementById("finalPrice");
+
+const orderForm = document.getElementById("orderForm");
 const result = document.getElementById("result");
 
-function money(value) {
-return Number(value).toLocaleString("fa-IR") + " هزار تومان";
+const formatter = new Intl.NumberFormat("fa-IR");
+
+function toman(value) {
+  return formatter.format(value) + " تومان";
 }
 
-function getPrice() {
-const raw = serviceSelect.value.split("|")[1];
-return raw === "توافقی" ? null : Number(raw);
+function calculatePrice() {
+  const base = Number(service.value || 0);
+  const count = Math.max(1, Number(quantity.value || 1));
+
+  const totalBase = base * count;
+  const discount = Math.round(totalBase * 0.40);
+  const final = totalBase - discount;
+
+  basePriceElement.textContent = toman(totalBase);
+  discountPriceElement.textContent = toman(discount);
+  finalPriceElement.textContent = service.value === "0"
+    ? "توافقی"
+    : toman(final);
+
+  return {
+    base: totalBase,
+    discount: discount,
+    final: final,
+    count: count
+  };
 }
 
-function updatePrice() {
-const unit = getPrice();
-const quantity = Math.max(1, Math.min(99, Number(quantityInput.value) || 1));
+service.addEventListener("change", calculatePrice);
+quantity.addEventListener("input", calculatePrice);
 
-if (unit === null) {
-totalPrice.textContent = "مبلغ کل: توافقی (پس از بررسی پشتیبانی اعلام می‌شود)";
-return;
-}
+orderForm.addEventListener("submit", function(event) {
+  event.preventDefault();
 
-const original = unit * quantity;
-const finalAmount = original * 0.6;
+  const name = document.getElementById("name").value.trim();
+  const contact = document.getElementById("contactInfo").value.trim();
+  const serviceName = service.options[service.selectedIndex].text;
+  const details = document.getElementById("details").value.trim();
 
-totalPrice.textContent =
-"قیمت قبل از تخفیف: " + money(original) +
-" | تخفیف ۴۰٪ | مبلغ نهایی: " + money(finalAmount);
-}
+  if (!name || !contact || !service.value) {
+    result.textContent = "لطفاً اطلاعات ضروری را کامل کنید.";
+    return;
+  }
 
-serviceSelect.addEventListener("change", updatePrice);
-quantityInput.addEventListener("input", updatePrice);
-updatePrice();
+  const calculation = calculatePrice();
 
-form.addEventListener("submit", function(event) {
-event.preventDefault();
+  const invoiceWindow = window.open("", "_blank");
 
-const name = document.getElementById("name").value.trim();
-const contact = document.getElementById("contact").value.trim();
-const details = document.getElementById("details").value.trim();
-const quantity = Number(quantityInput.value);
+  if (!invoiceWindow) {
+    result.textContent =
+      "مرورگر باز شدن پنجره پیش‌فاکتور را مسدود کرده است. اجازه باز شدن پنجره را فعال کنید.";
+    return;
+  }
 
-if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
-alert("تعداد باید عددی بین ۱ تا ۹۹ باشد.");
-return;
-}
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+      const entities = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      };
+      return entities[char];
+    });
+  }
 
-const parts = serviceSelect.value.split("|");
-const service = parts[0];
-const unit = getPrice();
-const original = unit === null ? null : unit * quantity;
-const discount = original === null ? null : original * 0.4;
-const finalAmount = original === null ? null : original - discount;
-const invoiceNumber = "MA-" + Date.now();
-const invoiceDate = new Date().toLocaleDateString("fa-IR");
+  const safeName = escapeHTML(name);
+  const safeContact = escapeHTML(contact);
+  const safeService = escapeHTML(serviceName);
+  const safeDetails = escapeHTML(details).replace(/\n/g, "<br>");
 
-const safe = value => String(value).replace(/[&<>"']/g, char => ({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-})[char]);
+  const priceText = service.value === "0"
+    ? "توافقی"
+    : toman(calculation.final);
 
-const invoiceWindow = window.open("", "_blank");
+  invoiceWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="fa" dir="rtl">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>پیش‌فاکتور Malek.AI</title>
 
-if (!invoiceWindow) {
-result.textContent = "مرورگر اجازه باز شدن پنجره پیش‌فاکتور را نداد؛ پنجره‌های بازشو را برای این سایت مجاز کنید.";
-return;
-}
+      <style>
+        body {
+          font-family: Tahoma, Arial, sans-serif;
+          background: #111;
+          color: #fff;
+          padding: 25px;
+          line-height: 2;
+        }
 
-const totalText = finalAmount === null ? "توافقی" : money(finalAmount);
-const originalText = original === null ? "توافقی" : money(original);
-const discountText = discount === null ? "توافقی" : money(discount);
-const unitText = unit === null ? "توافقی" : money(unit);
+        .invoice {
+          max-width: 650px;
+          margin: auto;
+          background: #191919;
+          border: 1px solid #d4af37;
+          border-radius: 15px;
+          padding: 25px;
+        }
 
-invoiceWindow.document.write(`<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>پیش‌فاکتور Malek.AI</title>
-<style>
-body{
-font-family:Tahoma,Arial,sans-serif;
-background:#111;
-color:#eee;
-padding:18px;
-line-height:2;
-}
-.invoice{
-max-width:680px;
-margin:20px auto;
-padding:28px;
-border:2px solid #c9a44c;
-border-radius:15px;
-background:#1b1b1b;
-}
-h1,h2{color:#d6b45b}
-.line{
-border-bottom:1px solid #555;
-padding:10px 0;
-}
-.total{
-color:#e5c46b;
-font-size:21px;
-font-weight:bold;
-}
-button{
-background:#c9a44c;
-color:#111;
-border:0;
-padding:12px 22px;
-margin-top:18px;
-border-radius:8px;
-cursor:pointer;
-font:inherit;
-}
-@media print{
-body{background:#fff;color:#111}
-.invoice{background:#fff;color:#111}
-button{display:none}
-h1,h2,.total{color:#80601b}
-}
-</style>
-</head>
-<body>
-<div class="invoice">
-<h1>MALEK.AI</h1>
-<h2>پیش‌فاکتور سفارش</h2>
-<div class="line">شماره فاکتور: ${safe(invoiceNumber)}</div>
-<div class="line">تاریخ: ${safe(invoiceDate)}</div>
-<div class="line">نام مشتری: ${safe(name)}</div>
-<div class="line">راه ارتباطی: ${safe(contact)}</div>
-<div class="line">خدمات: ${safe(service)}</div>
-<div class="line">تعداد: ${safe(quantity)}</div>
-<div class="line">قیمت واحد: ${safe(unitText)}</div>
-<div class="line">قیمت کل قبل از تخفیف: ${safe(originalText)}</div>
-<div class="line">تخفیف جشنواره ۴۰٪: ${safe(discountText)}</div>
-<div class="line">توضیحات: ${safe(details || "ندارد")}</div>
-<p class="total">مبلغ نهایی: ${safe(totalText)}</p>
+        h1 {
+          color: #d4af37;
+          text-align: center;
+        }
 
-<div style="background:#fff8e6;border:1px solid #c9a44c;padding:14px;border-radius:10px;margin-top:18px;text-align:center;color:#222">
-<strong>📩 توجه مشتری گرامی</strong>
-<p>برای تأیید سفارش و بررسی یا تغییر قیمت، تصویر پیش‌فاکتور را برای پشتیبانی Malek.AI ارسال کنید.</p>
-<p>قیمت نهایی پس از بررسی و تأیید پشتیبانی اعلام خواهد شد.</p>
-</div>
+        hr {
+          border: 0;
+          border-top: 1px solid #555;
+          margin: 20px 0;
+        }
 
-<p>با تشکر از انتخاب Malek.AI</p>
-<button onclick="window.print()">چاپ / ذخیره PDF</button>
-</div>
-</body>
-</html>`);
+        strong {
+          color: #f5d979;
+        }
 
-invoiceWindow.document.close();
+        .buttons {
+          text-align: center;
+          margin-top: 25px;
+        }
 
-result.textContent =
-"پیش‌فاکتور شما آماده شد. آن را ذخیره کنید و برای پشتیبانی بفرستید.";
+        button {
+          background: #d4af37;
+          border: 0;
+          padding: 10px 22px;
+          margin: 5px;
+          border-radius: 7px;
+          cursor: pointer;
+          font-family: inherit;
+        }
+
+        @media print {
+          body {
+            background: #fff;
+            color: #111;
+          }
+
+          .invoice {
+            background: #fff;
+            color: #111;
+          }
+
+          .buttons {
+            display: none;
+          }
+
+          strong, h1 {
+            color: #8b6b00;
+          }
+        }
+      </style>
+    </head>
+
+    <body>
+      <div class="invoice">
+
+        <h1>Malek.AI</h1>
+        <h2 style="text-align:center">پیش‌فاکتور سفارش</h2>
+
+        <hr>
+
+        <p>نام مشتری: <strong>${safeName}</strong></p>
+        <p>راه ارتباطی: <strong>${safeContact}</strong></p>
+        <p>خدمات: <strong>${safeService}</strong></p>
+        <p>تعداد: <strong>${formatter.format(calculation.count)}</strong></p>
+
+        <hr>
+
+        <p>قیمت پایه: <strong>${toman(calculation.base)}</strong></p>
+        <p>تخفیف ۴۰٪: <strong>${toman(calculation.discount)}</strong></p>
+        <h3>مبلغ نهایی: <strong>${priceText}</strong></h3>
+
+        <hr>
+
+        <p>توضیحات سفارش:</p>
+        <p>${safeDetails || "بدون توضیحات"}</p>
+
+        <hr>
+
+        <p style="text-align:center;color:#d4af37">
+          جایی که هنر و هوش مصنوعی به هم می‌رسند
+        </p>
+
+        <div class="buttons">
+          <button onclick="window.print()">چاپ / ذخیره PDF</button>
+          <button onclick="window.close()">بستن</button>
+        </div>
+
+      </div>
+    </body>
+    </html>
+  `);
+
+  invoiceWindow.document.close();
+
+  result.textContent =
+    "پیش‌فاکتور سفارش شما آماده شد.";
 });
 
-// نمایش بزرگ تصاویر نمونه‌کارها
+calculatePrice();
+
+/* Gallery lightbox */
+
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
+const closeLightbox = document.getElementById("closeLightbox");
 
-document.querySelectorAll(".sample button").forEach(button => {
-button.addEventListener("click", () => {
-const img = button.querySelector("img");
-lightboxImage.src = img.src;
-lightboxImage.alt = img.alt;
-lightbox.classList.add("open");
-});
+document.querySelectorAll(".sample img").forEach(function(img) {
+  img.addEventListener("click", function() {
+    lightboxImage.src = img.src;
+    lightboxImage.alt = img.alt;
+    lightbox.classList.add("show");
+  });
 });
 
-function closeLightbox() {
-lightbox.classList.remove("open");
-lightboxImage.src = "";
+function hideLightbox() {
+  lightbox.classList.remove("show");
+  lightboxImage.src = "";
 }
 
-document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+closeLightbox.addEventListener("click", hideLightbox);
 
-lightbox.addEventListener("click", event => {
-if (event.target === lightbox) closeLightbox();
+lightbox.addEventListener("click", function(event) {
+  if (event.target === lightbox) {
+    hideLightbox();
+  }
 });
 
-document.addEventListener("keydown", event => {
-if (event.key === "Escape") closeLightbox();
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    hideLightbox();
+  }
+});
+
+/* Show a helpful message if an image path is incorrect */
+
+document.querySelectorAll(".sample img").forEach(function(img) {
+  img.addEventListener("error", function() {
+    img.alt = "تصویر بارگذاری نشد؛ نام یا مسیر فایل را بررسی کنید.";
+    img.style.objectFit = "contain";
+  });
 });
 </script>
 
